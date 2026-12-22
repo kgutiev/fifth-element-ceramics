@@ -1629,17 +1629,9 @@ main {
   animation: pageLoad 0.5s var(--ease-out);
 }
 
-.hero-bg {
-  will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
   main {
     animation: none;
-  }
-
-  .hero-bg {
-    will-change: auto;
   }
 }
 
