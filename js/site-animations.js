@@ -69,49 +69,45 @@ function initAutoplayVideos() {
   const videos = document.querySelectorAll('.process-showcase-video, .about-showcase-video, .cta-video');
   if (!videos.length) return;
 
-  const startVideo = (video) => {
+  const playVideo = (video) => {
     video.muted = true;
     video.defaultMuted = true;
     video.autoplay = true;
     video.loop = true;
     video.playsInline = true;
-
-    // Defer downloading large videos until the viewer approaches their section.
-    if (!video.dataset.mediaRequested) {
-      const source = video.querySelector('source[data-src]');
-      if (source) {
-        source.src = source.dataset.src;
-        source.removeAttribute('data-src');
-        video.dataset.mediaRequested = 'true';
-        video.load();
-      }
+    if (video.paused) {
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
     }
-    const promise = video.play();
-    if (promise && typeof promise.catch === 'function') promise.catch(() => {});
   };
 
-  const mediaObserver = 'IntersectionObserver' in window
+  const videoObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) startVideo(entry.target);
+          if (entry.isIntersecting) playVideo(entry.target);
         });
-      }, { rootMargin: '500px 0px', threshold: 0 })
+      }, { rootMargin: '150px 0px', threshold: 0.01 })
     : null;
 
   videos.forEach((video) => {
     video.removeAttribute('controls');
-    if (mediaObserver) mediaObserver.observe(video);
-    else startVideo(video);
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    if (videoObserver) videoObserver.observe(video);
+    else playVideo(video);
   });
 
-  const resumeVisible = () => {
-    if (document.hidden) return;
-    videos.forEach((video) => {
-      if (isInViewport(video)) startVideo(video);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) videos.forEach((video) => {
+      if (isInViewport(video)) playVideo(video);
     });
-  };
-  document.addEventListener('visibilitychange', resumeVisible);
-  window.addEventListener('pageshow', resumeVisible);
+  });
+  window.addEventListener('pageshow', () => {
+    videos.forEach((video) => {
+      if (isInViewport(video)) playVideo(video);
+    });
+  });
 }
 
 function init() {
