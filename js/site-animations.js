@@ -84,7 +84,53 @@ function initHeroParallax() {
   );
 }
 
+function initAutoplayVideos() {
+  const videos = document.querySelectorAll('.process-showcase-video, .about-showcase-video, .cta-video');
+  if (!videos.length) return;
+
+  const playVideo = (video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    if (video.paused) {
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+    }
+  };
+
+  const videoObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) playVideo(entry.target);
+        });
+      }, { rootMargin: '150px 0px', threshold: 0.01 })
+    : null;
+
+  videos.forEach((video) => {
+    video.removeAttribute('controls');
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    if (videoObserver) videoObserver.observe(video);
+    else playVideo(video);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) videos.forEach((video) => {
+      if (isInViewport(video)) playVideo(video);
+    });
+  });
+  window.addEventListener('pageshow', () => {
+    videos.forEach((video) => {
+      if (isInViewport(video)) playVideo(video);
+    });
+  });
+}
+
 function init() {
+  initAutoplayVideos();
   document.documentElement.classList.add('js-anim');
   observeAnimatedElements();
   initHeroParallax();
