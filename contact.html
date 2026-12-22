@@ -28,6 +28,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./base.css">
 <link rel="stylesheet" href="./style.css">
+  <script defer src="./js/analytics.js"></script>
 </head>
 <body>
   <!-- HEADER -->
@@ -80,7 +81,7 @@
               </svg>
               <div>
                 <strong>Telegram</strong>
-                <span><a href="https://t.me/k_koshel" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">@k_koshel</a></span>
+                <span><a href="https://t.me/fifthelementceramics?direct" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">@fifthelementceramics</a></span>
               </div>
             </div>
 
@@ -105,39 +106,13 @@
           </div>
 
           <div class="contact-form fade-in-up delay-2">
-            <h2 style="font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; margin-bottom: var(--space-4);">Форма заявки</h2>
-            <form id="contact-form" onsubmit="event.preventDefault(); document.getElementById('form-success').style.display='block'; this.style.display='none';">
-              <div class="form-group">
-                <label for="name">Ваше имя</label>
-                <input type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
-              </div>
-              <div class="form-group">
-                <label for="contact-method">Способ связи</label>
-                <input type="text" id="contact-method" name="contact" required placeholder="Telegram, WhatsApp или Email">
-              </div>
-              <div class="form-group">
-                <label for="interest">Что вас интересует?</label>
-                <select id="interest" name="interest">
-                  <option value="">Выберите...</option>
-                  <option value="buy">Купить готовое изделие</option>
-                  <option value="custom">Заказ по индивидуальному проекту</option>
-                  <option value="masterclass">Мастер-класс по лепке</option>
-                  <option value="other">Другое</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="message">Сообщение</label>
-                <textarea id="message" name="message" placeholder="Расскажите о вашей идее: форма, размер, цвет, количество..."></textarea>
-              </div>
-              <button type="submit" class="btn btn--primary" style="width: 100%; justify-content: center;">Отправить заявку</button>
-            </form>
-            <div id="form-success" style="display: none; text-align: center; padding: var(--space-8);">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" style="margin: 0 auto var(--space-4);">
-                <circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>
-              </svg>
-              <h3 style="font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-2);">Заявка отправлена</h3>
-              <p style="color: var(--color-text-muted);">Мы свяжемся с вами в течение дня. Спасибо за интерес к Fifth Element Ceramics.</p>
-            </div>
+            <h2 style="font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; margin-bottom: var(--space-4);">Связаться с мастером</h2>
+            <p>Напишите нам в Telegram — обсудим изделие или занятие по лепке.</p>
+<div style="display:grid;gap:12px;margin-top:16px">
+<a class="btn btn--primary" href="https://t.me/fifthelementceramics?direct" target="_blank" rel="noopener noreferrer" data-goal="order_click">Купить готовое изделие</a>
+<a class="btn btn--primary" href="https://t.me/fifthelementceramics?direct" target="_blank" rel="noopener noreferrer" data-goal="order_click">Заказать индивидуальное изделие</a>
+<a class="btn btn--primary" href="https://t.me/fifthelementceramics?direct" target="_blank" rel="noopener noreferrer" data-goal="masterclass_signup">Записаться на мастер-класс</a>
+</div>
           </div>
         </div>
       </div>
@@ -159,7 +134,7 @@
       </div>
       <div class="footer-links">
         <h4>Контакты</h4>
-        <ul><li><a href="https://www.instagram.com/fifthelement.ceramics" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://t.me/k_koshel" target="_blank" rel="noopener noreferrer">Telegram</a></li><li>Сочи / Москва</li></ul>
+        <ul><li><a href="https://www.instagram.com/fifthelement.ceramics" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://t.me/fifthelementceramics?direct" target="_blank" rel="noopener noreferrer">Telegram</a></li><li>Сочи / Москва</li></ul>
       </div>
     </div>
     <div class="footer-copyright">&copy; 2026 Fifth Element Ceramics</div>

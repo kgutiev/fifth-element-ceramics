@@ -2061,3 +2061,10 @@ body.modal-open {
     transition: none;
   }
 }
+
+/* Native playback controls allow a tap when iOS blocks muted autoplay. */
+.process-showcase-video,
+.about-showcase-video,
+.cta-video {
+  opacity: 1;
+}

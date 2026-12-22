@@ -321,6 +321,9 @@
   function openProductModalWithProduct(product) {
     if (!product || !modalEl) return;
     currentProduct = product;
+    const orderLink = modalEl.querySelector('a[data-goal="order_click"]');
+    if (orderLink) orderLink.dataset.product = product.title || '';
+    if (global.ceramicsGoal) global.ceramicsGoal('product_view', {product: product.title || ''});
     const media = normalizeMedia(product);
     modalReturnFocus = document.activeElement;
 
