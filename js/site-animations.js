@@ -84,20 +84,7 @@ function initHeroParallax() {
   );
 }
 
-function initMediaFallbacks() {
-  document.querySelectorAll('.process-showcase-video, .about-showcase-video, .cta-video').forEach((video) => {
-    const revealDecodedFrame = () => {
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) video.classList.add('media-ready');
-    };
-    video.addEventListener('loadeddata', revealDecodedFrame);
-    video.addEventListener('playing', revealDecodedFrame);
-    video.addEventListener('timeupdate', revealDecodedFrame);
-    revealDecodedFrame();
-  });
-}
-
 function init() {
-  initMediaFallbacks();
   document.documentElement.classList.add('js-anim');
   observeAnimatedElements();
   initHeroParallax();
