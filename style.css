@@ -2061,3 +2061,27 @@ body.modal-open {
     transition: none;
   }
 }
+
+/* Mobile Safari: show a real photo until an inline video has decoded its first frame. */
+.process-video-block--portrait,
+.about-video-block {
+  background-image: url('./assets/hero-image.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.cta-video-wrap {
+  background-image: url('./assets/master-valeria.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.process-showcase-video,
+.about-showcase-video,
+.cta-video {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.process-showcase-video.media-ready,
+.about-showcase-video.media-ready,
+.cta-video.media-ready {
+  opacity: 1;
+}
